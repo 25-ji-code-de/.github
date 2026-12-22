@@ -412,13 +412,14 @@ function collect(extensions) {
 
     // CSP 写错不会报错，只会静默失效（或更糟：静默拦掉正常资源）
     const KNOWN_DIRECTIVES = new Set([
-      'default-src', 'script-src', 'style-src', 'img-src', 'font-src', 'media-src',
+      'default-src', 'script-src', 'script-src-attr', 'style-src', 'style-src-attr',
+      'img-src', 'font-src', 'media-src',
       'connect-src', 'object-src', 'frame-src', 'worker-src', 'manifest-src',
       'base-uri', 'form-action', 'frame-ancestors', 'report-uri', 'report-to',
       'upgrade-insecure-requests', 'block-all-mixed-content',
     ]);
     const SOURCE_OK =
-      /^('self'|'none'|'unsafe-inline'|'unsafe-eval'|'strict-dynamic'|data:|blob:|https:|wss:|'nonce-[\w+/=-]+'|'sha(256|384|512)-[\w+/=-]+'|https?:\/\/[^\s]+|\*)$/;
+      /^('self'|'none'|'unsafe-inline'|'unsafe-eval'|'strict-dynamic'|data:|blob:|https:|wss:|'nonce-[\w+/=-]+'|'sha(256|384|512)-[\w+/=-]+'|https?:\/\/[^\s]+|wss?:\/\/[^\s]+|\*)$/;
 
     for (const m of raw.matchAll(/^\s+(Content-Security-Policy(?:-Report-Only)?):\s*(.+)$/gm)) {
       const [, header, value] = m;

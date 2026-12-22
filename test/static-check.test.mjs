@@ -337,11 +337,21 @@ describe('_headers —— 安全头与 CSP', () => {
 
   test('合法来源形式全部接受', () => {
     const sources = [
-      "'self'", "'none'", "'unsafe-inline'", 'data:', 'blob:', 'https:',
-      'https://cdn.example.com', "'sha256-abc123='", '*',
+      "'self'", "'none'", "'unsafe-inline'", 'data:', 'blob:', 'https:', 'wss:',
+      'https://cdn.example.com', 'wss://socket.example.com', "'sha256-abc123='", '*',
     ].join(' ');
     const { code, out } = check({
       _headers: GOOD_HEADERS.replace("default-src 'self'", `default-src ${sources}`),
+    });
+    assert.equal(code, 0, out);
+  });
+
+  test('CSP Level 3 属性指令通过', () => {
+    const { code, out } = check({
+      _headers: GOOD_HEADERS.replace(
+        "default-src 'self'",
+        "default-src 'self'; script-src-attr 'none'; style-src-attr 'unsafe-inline'",
+      ),
     });
     assert.equal(code, 0, out);
   });
